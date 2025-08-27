@@ -37,12 +37,28 @@ const StationComparison = () => {
   const [chartsLoading, setChartsLoading] = useState(false);
 
   // Fetch all stations
-  useEffect(() => {
+  // useEffect(() => {
+  //   const fetchStations = async () => {
+  //     try {
+  //       setLoading(true);
+  //       const response = await apiService.getStations();
+  //       setStations(response.data.stations || []);
+  //     } catch (err) {
+  //       setError('Failed to fetch stations');
+  //     } finally {
+  //       setLoading(false);
+  //     }
+  //   };
+  //   fetchStations();
+  // }, []);
+   useEffect(() => {
     const fetchStations = async () => {
       try {
         setLoading(true);
         const response = await apiService.getStations();
-        setStations(response.data.stations || []);
+        const fetchedStations = response.data.stations || [];
+        setStations(fetchedStations);
+        setSelectedStations(fetchedStations.map((s) => s.imei)); 
       } catch (err) {
         setError('Failed to fetch stations');
       } finally {
@@ -355,13 +371,13 @@ const StationComparison = () => {
                         <div className="flex items-center justify-between">
                           <span className="text-sm text-gray-600 dark:text-gray-400">Today's Customers:</span>
                           <span className="font-medium text-purple-600 dark:text-purple-400">
-                            {station.dailyCustomers?.count ?? '-'}
+                            {station.dailyCustomers?.totalCustomersToday ?? '-'}
                           </span>
                         </div>
                         <div className="flex items-center justify-between">
                           <span className="text-sm text-gray-600 dark:text-gray-400">Monthly Customers:</span>
                           <span className="font-medium text-orange-600 dark:text-orange-400">
-                            {station.monthlyCustomers?.count ?? '-'}
+                            {station.monthlyCustomers?.totalCustomersThisMonth ?? '-'}
                           </span>
                         </div>
                       </div>
